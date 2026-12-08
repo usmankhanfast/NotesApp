@@ -127,7 +127,6 @@ export default class RecordTable extends LightningElement {
 
     sortData(fieldName, direction) {
         const sortField = this.sortFieldMap[fieldName] || fieldName;
-        console.log('Sorting Field:', sortField);
         let sortedData = [...this.notes];
 
         sortedData.sort((a, b) => {
