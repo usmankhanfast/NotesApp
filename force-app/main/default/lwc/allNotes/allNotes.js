@@ -2,16 +2,18 @@ import { LightningElement } from 'lwc';
 import getNotes from '@salesforce/apex/NotesController.getNotes';
 
 export default class RecordTable extends LightningElement {
-
     notes = [];
     searchKey = '';
     isLoading = false;
-
+    defaultSortDirection = 'asc';
+    sortedDirection = 'asc';
+    sortedBy;
     columns = [
         {
             label: 'Title',
             fieldName: 'recordUrl',
             type: 'url',
+            sortable: true,
             typeAttributes: {
                 label: { fieldName: 'Title' },
                 target: '_self'
@@ -25,12 +27,14 @@ export default class RecordTable extends LightningElement {
         {
             label: 'Type',
             fieldName: 'RelatedEntityName',
-            type: 'text'
+            type: 'text',
+            sortable: true
         },
         {
             label: 'Name',
             fieldName: 'relatedUrl',
             type: 'url',
+            sortable: true,
             typeAttributes: {
                 label: { fieldName: 'RelatedName' },
                 target: '_self'
@@ -40,6 +44,7 @@ export default class RecordTable extends LightningElement {
             label: 'Created Date',
             fieldName: 'CreatedDate',
             type: 'date',
+            sortable: true,
             typeAttributes: {
                 year: 'numeric',
                 month: '2-digit',
@@ -53,12 +58,19 @@ export default class RecordTable extends LightningElement {
             label: 'Created By',
             fieldName: 'createdByUrl',
             type: 'url',
+            sortable: true,
             typeAttributes: {
                 label: { fieldName: 'CreatedByName' },
                 target: '_self'
             }
         }
     ];
+
+    sortFieldMap = {
+        recordUrl: 'Title',
+        relatedUrl: 'RelatedName',
+        createdByUrl: 'CreatedByName'
+    };
 
     connectedCallback() {
         this.loadNotes();
@@ -75,7 +87,6 @@ export default class RecordTable extends LightningElement {
 
     async loadNotes() {
         this.isLoading = true;
-
         try {
             const result = await getNotes({
                 searchKey: this.searchKey
@@ -83,6 +94,7 @@ export default class RecordTable extends LightningElement {
 
             this.notes = result.map(note => ({
                 ...note,
+                rowKey: note.Id + '_' + note.RelatedId,
                 recordUrl: '/' + note.Id,
                 relatedUrl: '/' + note.RelatedId,
                 createdByUrl: '/' + note.CreatedById
@@ -105,5 +117,37 @@ export default class RecordTable extends LightningElement {
 
     get cardTitle() {
         return `Notes (${this.notes.length})`;
+    }
+
+    onHandleSort(event) {
+        this.sortedBy = event.detail.fieldName;
+        this.sortedDirection = event.detail.sortDirection;
+        this.sortData(this.sortedBy, this.sortedDirection);
+    }
+
+    sortData(fieldName, direction) {
+        const sortField = this.sortFieldMap[fieldName] || fieldName;
+        console.log('Sorting Field:', sortField);
+        let sortedData = [...this.notes];
+
+        sortedData.sort((a, b) => {
+            let valueA = a[sortField];
+            let valueB = b[sortField];
+            if (valueA == null) valueA = '';
+            if (valueB == null) valueB = '';
+
+            if (typeof valueA === 'string' && typeof valueB === 'string') {
+                valueA = valueA.toLowerCase();
+                valueB = valueB.toLowerCase();
+            }
+
+            if (valueA > valueB) {
+                return direction === 'asc' ? 1 : -1;
+            } else if (valueA < valueB) {
+                return direction === 'asc' ? -1 : 1;
+            }
+            return 0;
+        });
+        this.notes = sortedData;
     }
 }

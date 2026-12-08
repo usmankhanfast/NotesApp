@@ -30,10 +30,14 @@
 
         <div class="slds-p-horizontal_medium slds-p-bottom_medium">
             <lightning-datatable
-                key-field="Id"
+                key-field="rowKey"
                 data={notes}
                 columns={columns}
-                hide-checkbox-column>
+                hide-checkbox-column
+                default-sort-direction={defaultSortDirection}
+                sorted-direction={sortedDirection}
+                sorted-by={sortedBy}
+                onsort={onHandleSort}>
             </lightning-datatable>
 
             <template lwc:if={showNoRecords}>
