@@ -3,6 +3,7 @@ import getNotes from '@salesforce/apex/NotesController.getNotes';
 
 export default class RecordTable extends LightningElement {
     notes = [];
+    filteredNotes = [];
     searchKey = '';
     isLoading = false;
     defaultSortDirection = 'asc';
@@ -66,6 +67,12 @@ export default class RecordTable extends LightningElement {
         }
     ];
 
+    filters = [
+        { label: 'Type', api: 'RelatedEntityName', type: 'picklist' },
+        { label: 'Created Date', api: 'CreatedDate', type: 'date' },
+        { label: 'Created By', api: 'CreatedByName', type: 'picklist' }
+    ];
+
     sortFieldMap = {
         recordUrl: 'Title',
         relatedUrl: 'RelatedName',
@@ -101,6 +108,7 @@ export default class RecordTable extends LightningElement {
             }));
         } catch (error) {
             this.notes = [];
+            this.filteredNotes = [];
             console.error(
                 'Error loading notes:',
                 error
@@ -111,12 +119,19 @@ export default class RecordTable extends LightningElement {
         }
     }
 
+    handleFilter(event) {
+        this.filteredNotes = event.detail.data;
+        if (this.sortedBy) {
+            this.sortData(this.sortedBy, this.sortedDirection);
+        }
+    }
+
     get showNoRecords() {
-        return !this.isLoading && this.notes.length === 0;
+        return !this.isLoading && this.filteredNotes.length === 0;
     }
 
     get cardTitle() {
-        return `Notes (${this.notes.length})`;
+        return `Notes (${this.filteredNotes.length})`;
     }
 
     onHandleSort(event) {
@@ -127,7 +142,7 @@ export default class RecordTable extends LightningElement {
 
     sortData(fieldName, direction) {
         const sortField = this.sortFieldMap[fieldName] || fieldName;
-        let sortedData = [...this.notes];
+        let sortedData = [...this.filteredNotes];
 
         sortedData.sort((a, b) => {
             let valueA = a[sortField];
@@ -147,6 +162,6 @@ export default class RecordTable extends LightningElement {
             }
             return 0;
         });
-        this.notes = sortedData;
+        this.filteredNotes = sortedData;
     }
 }

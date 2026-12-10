@@ -1,7 +1,7 @@
 <template>
     <lightning-card title={cardTitle} icon-name="standard:note">
-        <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-end ctrl-items-bar">
-            <div class="slds-col search-bar">
+        <div class="slds-grid slds-wrap slds-grid_align-end slds-grid_vertical-align-end ctrl-items-bar">
+            <div class="slds-col slds-grow-none search-bar">
                 <lightning-input
                     type="search"
                     variant="label-hidden"
@@ -10,7 +10,14 @@
                     value={searchKey}>
                 </lightning-input>
             </div>
-            <div class="slds-col slds-shrink-none slds-m-left_small">
+            <div class="slds-col slds-grow-none">
+                <c-dynamic-filter
+                    filters={filters}
+                    tdata={notes}
+                    onfilter={handleFilter}>
+                </c-dynamic-filter>
+            </div>
+            <div class="slds-col slds-shrink-none">
                 <lightning-button-icon
                     icon-name="utility:refresh"
                     alternative-text="Refresh"
@@ -31,7 +38,7 @@
         <div class="slds-p-horizontal_medium slds-p-bottom_medium">
             <lightning-datatable
                 key-field="rowKey"
-                data={notes}
+                data={filteredNotes}
                 columns={columns}
                 hide-checkbox-column
                 default-sort-direction={defaultSortDirection}
