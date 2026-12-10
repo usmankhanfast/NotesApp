@@ -23,7 +23,7 @@ export default class RecordTable extends LightningElement {
         {
             label: 'Body',
             fieldName: 'TextPreview',
-            type: 'text'
+            type: 'hoverText'
         },
         {
             label: 'Type',

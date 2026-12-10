@@ -36,7 +36,7 @@
         </template>
 
         <div class="slds-p-horizontal_medium slds-p-bottom_medium">
-            <lightning-datatable
+            <c-notes-datatable
                 key-field="rowKey"
                 data={filteredNotes}
                 columns={columns}
@@ -45,7 +45,7 @@
                 sorted-direction={sortedDirection}
                 sorted-by={sortedBy}
                 onsort={onHandleSort}>
-            </lightning-datatable>
+            </c-notes-datatable>
 
             <template lwc:if={showNoRecords}>
                 <div class="slds-p-around_medium slds-text-align_center">
