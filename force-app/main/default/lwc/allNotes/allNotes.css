@@ -8,9 +8,10 @@ lightning-datatable {
 }
 
 .ctrl-items-bar {
-    padding-right: 15px;
+    padding: 0 15px 0.75rem 1rem;
 }
 
 .search-bar {
     width: 250px;
+    margin-right: 3px;;
 }

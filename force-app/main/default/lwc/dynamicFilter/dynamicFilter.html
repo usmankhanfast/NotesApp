@@ -1,0 +1,62 @@
+<template>
+    <div class="slds-grid slds-wrap slds-grid_vertical-align-end">
+        <template for:each={fields} for:item="field">
+            <div key={field.api} class={field.itemClass}>
+                <template lwc:if={field.hasOperator}>
+                    <!-- Operator and value share one label, like a list view filter. -->
+                    <div class="slds-form-element">
+                        <span class="slds-form-element__label">{field.label}</span>
+                        <div class="slds-grid">
+                            <lightning-combobox
+                                class="operator"
+                                data-api={field.api}
+                                label={field.operatorLabel}
+                                variant="label-hidden"
+                                value={field.operator}
+                                options={field.operatorOptions}
+                                onchange={handleOperatorChange}>
+                            </lightning-combobox>
+                            <lightning-input
+                                class="slds-col"
+                                type={field.type}
+                                name={field.api}
+                                label={field.label}
+                                variant="label-hidden"
+                                value={field.value}
+                                onchange={handleChange}>
+                            </lightning-input>
+                        </div>
+                    </div>
+                </template>
+                <template lwc:elseif={field.isPicklist}>
+                    <c-multi-select-picklist
+                        name={field.api}
+                        label={field.label}
+                        value={field.value}
+                        options={field.options}
+                        placeholder="All"
+                        onchange={handleChange}>
+                    </c-multi-select-picklist>
+                </template>
+                <template lwc:elseif={field.isInput}>
+                    <lightning-input
+                        type={field.type}
+                        name={field.api}
+                        label={field.label}
+                        value={field.value}
+                        onchange={handleChange}>
+                    </lightning-input>
+                </template>
+            </div>
+        </template>
+        <div class="slds-col slds-grow-none">
+            <lightning-button
+                label="Reset Filters"
+                title="Clear all filters"
+                icon-name="utility:undo"
+                disabled={isResetDisabled}
+                onclick={handleReset}>
+            </lightning-button>
+        </div>
+    </div>
+</template>

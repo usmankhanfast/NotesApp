@@ -1,0 +1,17 @@
+:host {
+    display: block;
+}
+
+.filter-item {
+    width: 11rem;
+    margin-right: 3px;
+}
+
+.filter-item_operator {
+    width: 20rem;
+}
+
+.operator {
+    width: 9.5rem;
+    margin-right: 3px;
+}

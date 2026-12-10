@@ -1,0 +1,74 @@
+<template>
+    <div class="slds-form-element">
+        <span class="slds-form-element__label">{label}</span>
+        <div class="slds-form-element__control">
+            <div class="slds-combobox_container">
+                <div class={dropdownClass}>
+                    <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                        <button
+                            type="button"
+                            class="slds-input_faux slds-combobox__input"
+                            role="combobox"
+                            aria-label={label}
+                            aria-haspopup="listbox"
+                            aria-expanded={ariaExpanded}
+                            aria-controls="listbox"
+                            aria-activedescendant={activeDescendant}
+                            title={selectedTitle}
+                            onclick={toggleOpen}
+                            onkeydown={handleKeyDown}
+                            onblur={handleBlur}>
+                            <span class="slds-truncate">{displayText}</span>
+                        </button>
+                        <span class="slds-icon_container slds-input__icon slds-input__icon_right">
+                            <lightning-icon icon-name="utility:down" size="xx-small"></lightning-icon>
+                        </span>
+                    </div>
+                    <div
+                        id="listbox"
+                        class="slds-dropdown slds-dropdown_length-7 slds-dropdown_fluid"
+                        role="listbox"
+                        aria-label={label}
+                        aria-multiselectable="true"
+                        onmousedown={handleListMouseDown}>
+                        <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                            <template lwc:if={hasOptions}>
+                                <template for:each={items} for:item="item">
+                                    <li key={item.value} role="presentation" class="slds-listbox__item">
+                                        <div
+                                            id={item.id}
+                                            class={item.className}
+                                            role="option"
+                                            aria-selected={item.ariaSelected}
+                                            data-index={item.index}
+                                            onclick={handleOptionClick}>
+                                            <span class="slds-media__figure slds-listbox__option-icon">
+                                                <template lwc:if={item.selected}>
+                                                    <lightning-icon
+                                                        icon-name="utility:check"
+                                                        size="x-small"
+                                                        class="slds-current-color">
+                                                    </lightning-icon>
+                                                </template>
+                                            </span>
+                                            <span class="slds-media__body">
+                                                <span class="slds-truncate" title={item.label}>{item.label}</span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </template>
+                            </template>
+                            <template lwc:else>
+                                <li role="presentation" class="slds-listbox__item">
+                                    <div class="slds-listbox__option slds-listbox__option_plain slds-media_small">
+                                        <span class="slds-text-color_weak">No values</span>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
