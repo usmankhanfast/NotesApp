@@ -154,7 +154,7 @@ export default class NoteSharingConfig extends LightningElement {
 
     async confirmDelete() {
         return await LightningConfirm.open({
-            message: 'Are you sure you want to delete this sharing rule?',
+            message: 'Are you sure you want to delete this sharing rule? Notes shared by it will no longer be shared.',
             variant: 'headerless',
             label: 'Confirm Deletion'
         });
